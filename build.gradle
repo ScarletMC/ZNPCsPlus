@@ -4,8 +4,9 @@ subprojects {
     group "lol.pyr"
     version "2.1.0" + (System.getenv().containsKey("BUILD_ID") ? "-SNAPSHOT" : "")
 
-    java {
-        toolchain.languageVersion.set(JavaLanguageVersion.of(8))
+    // Bytecode Java 8 come prima, ma compilato con il JDK installato (--release 8) invece della toolchain 8
+    tasks.withType(JavaCompile).configureEach {
+        options.release.set(8)
     }
 
     dependencies {
@@ -20,6 +21,9 @@ subprojects {
         }
         maven {
             url "https://repo.codemc.io/repository/maven-releases/"
+        }
+        maven {
+            url "https://repo.codemc.io/repository/maven-snapshots/"
         }
         maven {
             url "https://libraries.minecraft.net"
